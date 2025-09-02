@@ -1,3 +1,4 @@
+# Pandas goes here
 import pandas
 from pandas.core.interchange.dataframe_protocol import DataFrame
 
@@ -5,6 +6,7 @@ from pandas.core.interchange.dataframe_protocol import DataFrame
 def make_statement(statement, decoration):
     print(f"{decoration * 2}  {statement}  {decoration * 3}")
 
+# checks if the user selected yes or no
 
 def yes_no(question):
     """Checks that the users enter yes / y or no / n to a question"""
@@ -34,6 +36,7 @@ want_instructions = yes_no("Do you want to see the instructions? ")
 if want_instructions == "yes":
     instructions()
 
+# Makes sure the answer is not left blank
 
 def not_blank(question):
     """Checks that a user response is not blank"""
@@ -46,6 +49,7 @@ def not_blank(question):
 
         print("Sorry, this cant be blank. Please try again.\n")
 
+# The number checker goes here
 
 def num_check(question, num_type="float", exit_code=None):
     """Checks that response is a float / integer more than zero"""
@@ -72,6 +76,7 @@ def num_check(question, num_type="float", exit_code=None):
         except ValueError:
             print(error)
 
+# String checker makes sure they select a word from the list
 
 def string_check(question, valid_ans_list, num_letters=1):
     """"Checks that users enter the full word
@@ -89,7 +94,7 @@ def string_check(question, valid_ans_list, num_letters=1):
             elif response == item[:num_letters]:
                 return item
 
-# Pandas Here
+# Panda names go here
 
 all_ingredient_name = []
 all_amount = []
@@ -105,6 +110,8 @@ food_calculator = {
     'How Much Cost': all_cost_to_make
 }
 
+# Asks the user the serving size
+
 print()
 
 name = not_blank("Name Of Recipe: ")
@@ -113,7 +120,7 @@ number_servings = num_check("Number Of Servings: ")
 
 print(f"\nYou are making {number_servings} servings of {name}")
 
-# Main code
+# Main code goes here
 
 while True:
 
@@ -124,23 +131,24 @@ while True:
     if ingredient_name == "xxx":
         break
 
+# Print statements and questions go here
+
     amount = num_check(f"How Much Grams Used: ")
-
     amount_bought = num_check(f"How Much Grams Bought From The Store: ")
-
     cost = num_check("Price For Amount Bought: ", "Float")
-
     cost_to_make = cost / amount_bought * amount
 
     make_statement(f"Price For {ingredient_name} Is {cost_to_make}", "💰")
 
-# Main Pandas
+# Pandas appends go here
 
     all_ingredient_name.append(ingredient_name)
     all_amount.append(amount)
     all_amount_bought.append(amount_bought)
     all_cost.append(cost)
     all_cost_to_make.append(cost_to_make)
+
+# Dataframe goes here and the questions go here
 
 food_calculator_frame: DataFrame = pandas.DataFrame(food_calculator)
 
@@ -150,9 +158,9 @@ total_price = cost_to_make / number_servings
 
 total_price_string = f"Total Price: ${total_price:.2f} Per Serving"
 
-heading_string = "=== Food Calculator ==="
+heading_string = "\n=== Food Calculator ===\n"
 
-to_write = [heading_string,
+to_write = [heading_string ,
             food_calculator_frame,
             total_price_string]
 
